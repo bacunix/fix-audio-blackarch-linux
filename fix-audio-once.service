@@ -1,0 +1,16 @@
+[Unit]
+Description=Fix Audio Once at Boot
+# Không dùng network.target nữa, đợi sound.target và chạy sau khi udev ổn định
+After=sound.target systemd-udev-settle.service
+Wants=sound.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 3
+ExecStart=/usr/local/bin/fix-audio.sh
+RemainAfterExit=yes
+# Cho phép lỗi để không chặn boot
+SuccessExitStatus=0 1
+
+[Install]
+WantedBy=multi-user.target
